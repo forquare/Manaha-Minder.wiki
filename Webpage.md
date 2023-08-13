@@ -14,10 +14,6 @@ activity:
   # If this is set to false then all other activity operations are disabled
   log_activity: true
   
-  # The path to the activity log file
-  # Manaha Minder will log each user logging on and off here
-  log: /home/manaha-minecrafter/var/activity.txt
-  
   # Enable generating a status page for the website
   generate_status: true
   
@@ -30,10 +26,6 @@ The player activity is created using the following bit of config (as shown in th
 activity:
   # If this is set to false then all other activity operations are disabled
   log_activity: true
-  
-  # The path to the activity log file
-  # Manaha Minder will log each user logging on and off here
-  log: /home/manaha-minecrafter/var/activity.txt
   
   # Enable calculating the amount of time each player has been online and outputting it to a file
   generate_output: true
@@ -53,8 +45,8 @@ In my index page (`/var/www/html/index.html`), I then include these files using 
 	<script src="jquery-3.7.0.min.js"></script>
 	<script>
 	$(function(){
-		$("#activity").load("activity.txt");
-		$("#status").load("players.html");
+		$("#activity").load("activity.txt" + '?_=' + Date.now());
+		$("#status").load("players.html" + '?_=' + Date.now());
 	});
 	</script>
 </head>
